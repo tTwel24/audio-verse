@@ -102,6 +102,7 @@ const itemsPerPage = 12;
 renderFavorites();
 renderRecentSearches();
 globalAudio.volume = 1; 
+fetchSearchResults("indie indonesia");
 
 // ==========================================
 // BAB 3: UTILITIES (HELPER FUNCTIONS)
@@ -210,6 +211,9 @@ function openHomeTab() {
 
     navHome.classList.add("active");
     if(navLibrary) navLibrary.classList.remove("active");
+
+    mainContentArea.scrollTo({ top: 0, behavior: "smooth" });
+    topNav.classList.remove("hidden");
 }
 
 function openLibraryTab() {
@@ -222,6 +226,8 @@ function openLibraryTab() {
     navHome.classList.remove("active");
     
     renderFavorites();
+    mainContentArea.scrollTo({ top: 0 });
+    topNav.classList.remove("hidden");
 }
 
 // ==========================================
@@ -544,7 +550,7 @@ if(navExplore) navExplore.addEventListener("click", () => showToast("🚀 The Ex
 // Mood Card Sensors
 if (heroPlayBtn) {
     heroPlayBtn.addEventListener("click", () => {
-        const editorPlaylists = ["Powfu", "Payung Teduh", "Sleepy Fish", "Anri (杏里)", "slipfunc", "Diskoria", "Danilla", "White Soes & The Couples Company"];
+        const editorPlaylists = ["Powfu", "Payung Teduh", "Sleepy Fish", "Anri (杏里)", "slipfunc", "Diskoria", "Danilla", "White Shoes & The Couples Company"];
         const randomIndex = Math.floor(Math.random() * editorPlaylists.length);
         const selectedKeyword = editorPlaylists[randomIndex];
         searchInput.value = selectedKeyword;
@@ -578,6 +584,9 @@ mainContentArea.addEventListener("scroll", () => {
     recentContainer.classList.remove("show");
     if (typeof profileDropdown !== 'undefined' && profileDropdown) {
         profileDropdown.classList.remove("show");
+    }
+    if (notifDropdown) {
+        notifDropdown.classList.remove("show");
     }
 
     // 1. Conditional: if the scroll is at the very top (0px), the navbar MUST SHOW!
